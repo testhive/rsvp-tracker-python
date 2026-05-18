@@ -1,0 +1,26 @@
+<form id="event-form" 
+      hx-post="/events" 
+      hx-target="#events-table-body"
+      hx-swap="beforeend"
+      hx-on::after-request="this.reset()"
+      class="card" style="margin-bottom: 30px;">
+    
+    <h3>Create New Event</h3>
+    
+    <div class="form-group">
+        <label for="title">Event Title:</label>
+        <input type="text" id="title" name="title" required placeholder="e.g. Birthday Party">
+    </div>
+
+    <div class="form-group">
+        <label for="date">Date & Time:</label>
+        <input type="datetime-local" id="date" name="date" required>
+    </div>
+
+    <div class="form-group">
+        <label for="capacity">Capacity:</label>
+        <input type="number" id="capacity" name="capacity" required min="1" value="10">
+    </div>
+
+    <button type="submit">Create Event</button>
+</form>

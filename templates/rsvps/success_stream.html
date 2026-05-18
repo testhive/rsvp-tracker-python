@@ -1,0 +1,12 @@
+<!-- 1. Replace the form with a fresh one -->
+{% include "rsvps/form.html" %}
+
+<!-- 2. Append the new RSVP to the guest list via OOB swap -->
+<div id="rsvps" hx-swap-oob="beforeend">
+    {% include "rsvps/rsvp_item.html" %}
+</div>
+
+<!-- 3. Update the available capacity count via OOB swap -->
+<span id="available_capacity" hx-swap-oob="true">
+    {{ event.available_capacity() }}
+</span>

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="flex-between">
+        <h1 style="margin-bottom: 0;">{{ event.title }}</h1>
+        <button class="btn-danger" hx-delete="/events/{{ event.id }}" hx-confirm="Are you sure you want to delete this event? This action cannot be undone.">Delete Event</button>
+    </div>
+    
+    <div class="card" style="margin-top: 20px;">
+        <p><strong>Date:</strong> {{ event.date.strftime('%Y-%m-%d %H:%M') }}</p>
+        <p><strong>Capacity:</strong> {{ event.capacity }}</p>
+        
+        <!-- This span will be updated via HTMX Out-Of-Band Swap -->
+        <p><strong>Available Capacity:</strong> <span id="available_capacity" class="badge">{{ event.available_capacity() }}</span></p>
+    </div>
+
+    <a href="/" style="display: inline-block; margin-bottom: 20px;">&larr; Back to events</a>
+    
+    <hr>
+
+    <h2>Guest List</h2>
+    <div id="rsvps">
+        {% for rsvp in event.rsvps %}
+            {% include "rsvps/rsvp_item.html" %}
+        {% else %}
+            <p style="color: var(--text-muted); font-style: italic;">No guests have RSVP'd yet.</p>
+        {% endfor %}
+    </div>
+
+    <hr>
+
+    <h2>Submit RSVP</h2>
+    <div class="card">
+        {% include "rsvps/form.html" %}
+    </div>
+{% endblock %}

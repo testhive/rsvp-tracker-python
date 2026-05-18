@@ -1,0 +1,16 @@
+<div class="rsvp-item flex-between" id="rsvp-{{ rsvp.id }}">
+    <div>
+        <p style="margin: 0; color: var(--text-main);"><strong>{{ rsvp.guest_name }}</strong> ({{ rsvp.email }})</p>
+        {% if rsvp.dietary_restrictions %}
+            <p style="margin: 5px 0 0 0; font-size: 0.9rem; color: var(--text-muted);"><em>Dietary Restrictions:</em> {{ rsvp.dietary_restrictions }}</p>
+        {% endif %}
+        {% if rsvp.bringing_plus_one %}
+            <p style="margin: 5px 0 0 0; font-size: 0.9rem; color: var(--success-color);">🎉 Bringing a plus one!</p>
+        {% endif %}
+    </div>
+    <button class="btn-danger" 
+            hx-delete="/events/{{ event.id }}/rsvps/{{ rsvp.id }}" 
+            hx-target="#rsvp-{{ rsvp.id }}" 
+            hx-swap="outerHTML"
+            hx-confirm="Remove this guest?">Cancel</button>
+</div>

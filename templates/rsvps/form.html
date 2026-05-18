@@ -1,0 +1,32 @@
+<form id="rsvp-form" 
+      hx-post="/events/{{ event.id }}/rsvps" 
+      hx-swap="outerHTML">
+    
+    {% if error %}
+        <div class="error">
+            <strong>Error:</strong> {{ error }}
+        </div>
+    {% endif %}
+
+    <div class="form-group">
+        <label for="guest_name">Guest Name:</label>
+        <input type="text" id="guest_name" name="guest_name" required value="{{ guest_name | default('') }}">
+    </div>
+
+    <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required value="{{ email | default('') }}">
+    </div>
+
+    <div class="form-group">
+        <label for="dietary_restrictions">Dietary Restrictions:</label>
+        <input type="text" id="dietary_restrictions" name="dietary_restrictions" value="{{ dietary_restrictions | default('') }}">
+    </div>
+
+    <div class="form-group">
+        <label for="bringing_plus_one">Bringing a Plus One?</label>
+        <input type="checkbox" id="bringing_plus_one" name="bringing_plus_one" value="true" {% if bringing_plus_one %}checked{% endif %}>
+    </div>
+
+    <button type="submit">RSVP Now</button>
+</form>

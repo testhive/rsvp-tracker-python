@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="flex-between">
+        <h1>Events</h1>
+    </div>
+    
+    {% include "events/form.html" %}
+
+    <div style="overflow-x: auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Date</th>
+                    <th>Availability</th>
+                    <th style="text-align: right;">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="events-table-body">
+                {% for event in events %}
+                    {% include "events/event_item.html" %}
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}
